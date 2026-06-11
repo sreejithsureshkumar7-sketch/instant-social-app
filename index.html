@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaNext Social App</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div class="phone">
+    <section id="loginScreen" class="screen active auth-screen">
+      <div class="brand-card">
+        <div class="logo">IN</div>
+        <h1>InstaNext</h1>
+        <p>Share moments, stories, reels and chat with friends.</p>
+      </div>
+      <input id="nameInput" placeholder="Your name" value="Sreejith" />
+      <input id="emailInput" placeholder="Email" value="sreejith@example.com" />
+      <button onclick="login()">Login / Signup</button>
+      <small>Demo app: data saves in browser localStorage.</small>
+    </section>
+
+    <section id="appScreen" class="screen app-screen">
+      <header>
+        <div>
+          <h2>InstaNext</h2>
+          <span id="welcomeText">Welcome</span>
+        </div>
+        <button class="icon-btn" onclick="toggleDark()">🌙</button>
+      </header>
+
+      <main id="home" class="page active-page">
+        <div class="composer">
+          <input id="postText" placeholder="What's happening?" />
+          <input id="postImage" type="file" accept="image/*,video/*" />
+          <button onclick="createPost()">Post</button>
+        </div>
+        <div class="stories" id="stories"></div>
+        <div id="feed"></div>
+      </main>
+
+      <main id="reels" class="page">
+        <h3>Reels</h3>
+        <div id="reelList" class="reels-grid"></div>
+      </main>
+
+      <main id="chat" class="page">
+        <h3>Chat</h3>
+        <div id="chatList"></div>
+        <div class="chat-box">
+          <input id="chatInput" placeholder="Message..." />
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </main>
+
+      <main id="profile" class="page">
+        <div class="profile-card">
+          <div class="avatar big">S</div>
+          <h3 id="profileName">Sreejith</h3>
+          <p>Creator • Student Developer • UI/UX learner</p>
+          <div class="stats">
+            <span><b id="postCount">0</b> Posts</span>
+            <span><b>1.2K</b> Followers</span>
+            <span><b>240</b> Following</span>
+          </div>
+        </div>
+      </main>
+
+      <nav>
+        <button onclick="showPage('home')">🏠<span>Home</span></button>
+        <button onclick="showPage('reels')">🎬<span>Reels</span></button>
+        <button onclick="showPage('chat')">💬<span>Chat</span></button>
+        <button onclick="showPage('profile')">👤<span>Profile</span></button>
+      </nav>
+    </section>
+  </div>
+  <script src="src/app.js"></script>
+</body>
+</html>

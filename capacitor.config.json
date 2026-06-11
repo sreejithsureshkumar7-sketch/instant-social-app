@@ -1,0 +1,6 @@
+{
+  "appId": "com.sreejith.instanext",
+  "appName": "InstaNext",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
